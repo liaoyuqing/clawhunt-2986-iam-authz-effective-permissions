@@ -1,0 +1,11 @@
+$ python -m pytest -v -s -p no:warnings --no-header tests/test_pg16_integration.py
+
+============================= test session starts =============================
+collecting ... collected 2 items
+
+tests/test_pg16_integration.py::test_pg16_sql_adapter_merges_scopes_and_filters_grants PASSED
+tests/test_pg16_integration.py::test_real_redis_cache_hit_and_ttl PASSED
+
+============================== 2 passed in 2.51s ==============================
+
+EXIT_CODE=0

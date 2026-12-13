@@ -1,0 +1,13 @@
+$ alembic upgrade head (SQLite 3)
+
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_iam_authz, IAM authz baseline schema (SQLite and PostgreSQL 16 compatible).
+
+$ alembic current
+
+0001_iam_authz (head)
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+
+EXIT_CODE=0

@@ -1,0 +1,21 @@
+$ python scripts/run_pg16_checks.py
+
+PG16_VERSION=PostgreSQL 16.16
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_iam_authz, IAM authz baseline schema (SQLite and PostgreSQL 16 compatible).
+PG16_ALEMBIC_EXIT=0
+PG16_TABLES=alembic_version,auth_events,permissions,role_permissions,roles,user_roles,users
+PG16_AC3_WRITE_SCOPE=site
+PG16_AC3_READ_SCOPE=org
+PG16_AC2_SITE20_WRITE=denied
+PG16_AC2_SITE20_READ=org
+PG16_REVOKED_GRANT=absent
+PG16_EXPIRED_GRANT=absent
+PG16_AUTH_EVENT_ROWS=1
+PG16_AUTH_EVENT_TARGET=7
+PG16_CLEANUP=ok
+PG16_CHECK=OK
+
+EXIT_CODE=0

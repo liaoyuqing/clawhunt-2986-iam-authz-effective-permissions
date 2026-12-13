@@ -1,0 +1,12 @@
+# Runtime
+fastapi==0.115.6
+pydantic==2.10.4
+SQLAlchemy==2.0.36
+redis==6.4.0
+alembic==1.14.0
+uvicorn==0.32.1
+psycopg[binary]==3.2.3
+# Tests
+pytest==8.3.4
+fakeredis==2.26.2
+httpx==0.28.1

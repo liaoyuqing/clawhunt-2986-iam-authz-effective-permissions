@@ -1,0 +1,45 @@
+$ python scripts/selfcheck.py
+
+============================= test session starts =============================
+collecting ... collected 27 items
+
+tests/test_authz.py::test_ac1_missing_permission_returns_403_with_exact_two_keys PASSED
+tests/test_authz.py::test_ac2_site_switch_loses_site_role_but_keeps_org_role PASSED
+tests/test_authz.py::test_ac3_scope_merge_keeps_widest_site_over_self PASSED
+tests/test_authz.py::test_ac4_probe_routes_mounted_only_in_test_env PASSED
+tests/test_authz.py::test_unauthenticated_request_returns_bare_401 PASSED
+tests/test_authz.py::test_unknown_or_inactive_user_is_unauthenticated PASSED
+tests/test_authz.py::test_me_permissions_returns_effective_map PASSED
+tests/test_authz.py::test_cache_key_ttl_and_single_source_query PASSED
+tests/test_authz.py::test_token_version_change_uses_a_new_cache_key PASSED
+tests/test_authz.py::test_empty_permission_set_is_cached_too PASSED
+tests/test_authz.py::test_cache_failure_degrades_to_source PASSED
+tests/test_authz.py::test_local_hot_cache_avoids_repeated_shared_cache_reads PASSED
+tests/test_authz.py::test_revoked_and_expired_assignments_are_ignored PASSED
+tests/test_authz.py::test_require_any_and_require_all_contract PASSED
+tests/test_authz.py::test_sensitive_permission_writes_auth_event PASSED
+tests/test_authz.py::test_scope_rank_is_explicit_not_alphabetical PASSED
+tests/test_authz.py::test_sql_store_applies_join_filters_and_sensitivity PASSED
+tests/test_authz.py::test_ac1_denied_body_is_exactly_two_keys_for_several_codes[billing.invoice.read-10] PASSED
+tests/test_authz.py::test_ac1_denied_body_is_exactly_two_keys_for_several_codes[crm.member.write-20] PASSED
+tests/test_authz.py::test_ac1_denied_body_is_exactly_two_keys_for_several_codes[crm.member.export-20] PASSED
+tests/test_authz.py::test_scope_merge_is_order_independent_across_all_pairs PASSED
+tests/test_authz.py::test_dev_environment_also_hides_probe_routes PASSED
+tests/test_authz.py::test_me_endpoint_matches_the_guard_permission_map PASSED
+tests/test_authz_perf.py::test_cache_hit_latency_is_below_one_millisecond PERF_CACHE_HIT_US=4.40
+PERF_CACHE_HIT_P95_US=8.70
+PERF_CACHE_HIT_MAX_US=50.60
+PERF_SOURCE_QUERIES_DURING_BENCH=0
+PERF_ITERATIONS=2000
+PASSED
+tests/test_authz_perf.py::test_shared_cache_path_latency_is_below_one_millisecond PERF_SHARED_CACHE_HIT_US=32.30
+PERF_SHARED_SOURCE_QUERIES=0
+PASSED
+tests/test_pg16_integration.py::test_pg16_sql_adapter_merges_scopes_and_filters_grants PASSED
+tests/test_pg16_integration.py::test_real_redis_cache_hit_and_ttl PASSED
+
+============================= 27 passed in 2.85s ==============================
+
+AUTHZ OK (ac1..ac4=PASS, cache_hit_us=4, probes=test-only)
+
+EXIT_CODE=0

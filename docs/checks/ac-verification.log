@@ -1,0 +1,38 @@
+$ per-AC targeted pytest runs
+
+$ pytest -k test_ac1
+============================= test session starts =============================
+collecting ... collected 27 items / 23 deselected / 4 selected
+
+tests/test_authz.py::test_ac1_missing_permission_returns_403_with_exact_two_keys PASSED [ 25%]
+tests/test_authz.py::test_ac1_denied_body_is_exactly_two_keys_for_several_codes[billing.invoice.read-10] PASSED [ 50%]
+tests/test_authz.py::test_ac1_denied_body_is_exactly_two_keys_for_several_codes[crm.member.write-20] PASSED [ 75%]
+tests/test_authz.py::test_ac1_denied_body_is_exactly_two_keys_for_several_codes[crm.member.export-20] PASSED [100%]
+
+====================== 4 passed, 23 deselected in 0.13s =======================
+
+$ pytest -k test_ac2
+============================= test session starts =============================
+collecting ... collected 27 items / 26 deselected / 1 selected
+
+tests/test_authz.py::test_ac2_site_switch_loses_site_role_but_keeps_org_role PASSED [100%]
+
+====================== 1 passed, 26 deselected in 0.10s =======================
+
+$ pytest -k test_ac3
+============================= test session starts =============================
+collecting ... collected 27 items / 26 deselected / 1 selected
+
+tests/test_authz.py::test_ac3_scope_merge_keeps_widest_site_over_self PASSED [100%]
+
+====================== 1 passed, 26 deselected in 0.10s =======================
+
+$ pytest -k test_ac4
+============================= test session starts =============================
+collecting ... collected 27 items / 26 deselected / 1 selected
+
+tests/test_authz.py::test_ac4_probe_routes_mounted_only_in_test_env PASSED [100%]
+
+====================== 1 passed, 26 deselected in 0.15s =======================
+
+EXIT_CODE=0
